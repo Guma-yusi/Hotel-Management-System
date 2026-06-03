@@ -15,12 +15,15 @@ export interface Guest {
 
 export interface Booking {
   id?: number;
-  roomId: number;
+  roomId?: number;
   guestId?: number;
   checkIn: string;
   checkOut: string;
   status: string;
   totalAmount: number;
+  guestName?: string;
+  roomNumber?: string;
+  roomType?: string;
   room?: Room;
   guest?: Guest;
   // Aliased fields from joined queries (backend may return these)

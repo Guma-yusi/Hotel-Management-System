@@ -13,11 +13,10 @@
 ## 🛠️ 技术栈
 
 ### 后端 (Backend)
-- **核心框架**: Java 17 + Spring 5.3 + Spring MVC
-- **持久层**: MyBatis 3.5 + Druid 连接池
+- **核心框架**: Python 3.10+ + Flask 3
+- **数据库访问**: PyMySQL
 - **数据库**: MySQL 8.0
-- **构建工具**: Maven 3.6+
-- **其他**: Lombok, Jackson (JSON 处理)
+- **其他**: Flask-CORS, Session
 
 ### 前端 (Frontend)
 - **框架**: React 18 + TypeScript
@@ -31,11 +30,15 @@
 
 ```text
 Hotel/
-├── backend/                # 后端源码 (SSM 架构)
+├── backend/                # 原 Java 后端 (保留作迁移参考)
 │   ├── src/main/java       # Java 业务逻辑
 │   ├── src/main/resources  # Spring/MyBatis 配置及 SQL 映射
 │   ├── sql/                # 数据库初始化脚本 (init.sql)
 │   └── pom.xml             # Maven 依赖配置
+├── backend_flask/          # 当前 Flask 后端
+│   ├── hotel_api/          # Flask 应用、路由和数据库访问
+│   ├── app.py              # Flask 启动入口
+│   └── requirements.txt    # Python 依赖
 ├── frontend/               # 前端源码 (React + Vite)
 │   ├── src/                # 页面、组件、状态管理等
 │   ├── tailwind.config.js  # 样式配置
@@ -51,12 +54,16 @@ Hotel/
 3. 在 `backend/src/main/resources/db.properties` 中配置您的数据库连接信息。
 
 ### 2. 启动后端
-1. 进入 `backend` 目录。
-2. 使用 Maven 构建项目：
+1. 进入 `backend_flask` 目录。
+2. 安装 Python 依赖：
    ```bash
-   mvn clean package
+   pip install -r requirements.txt
    ```
-3. 将生成的 `target/hotel-api.war` 部署至 Tomcat 9+ 容器中。
+3. 启动 Flask 服务：
+   ```bash
+   python app.py
+   ```
+4. 默认监听 `http://localhost:5000`。
 
 ### 3. 启动前端
 1. 进入 `frontend` 目录。
@@ -69,6 +76,7 @@ Hotel/
    npm run dev
    ```
 4. 访问 `http://localhost:5173` 即可查看系统。
+5. Vite 已代理 `/api` 到 Flask 服务，无需额外改前端请求。
 
 ## 📝 架构设计参考
 更多详细的设计细节（如 API 定义、ER 图等），请参考：
