@@ -5,6 +5,7 @@
 *.swp
 *.swo
 .DS_Store
+.env
 
 # Build output
 **/target/
@@ -31,8 +32,19 @@ Desktop.ini
 
 # Maven
 report.[0-9]*.[0-9]*.[0-9]*.xml
-release.properties
+-release.properties
 pom.xml.releaseBackup
 pom.xml.tagReleaseBackup
 pom.xml.nextSnapshot
 release.properties
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# GA (GenericAgent)
+.ga/

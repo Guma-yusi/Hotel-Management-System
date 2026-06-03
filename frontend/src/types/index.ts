@@ -26,4 +26,7 @@ export interface Booking {
   roomType?: string;
   room?: Room;
   guest?: Guest;
+  // Aliased fields from joined queries (backend may return these)
+  guestName?: string;
+  roomNumber?: string;
 }
